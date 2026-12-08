@@ -34,9 +34,12 @@
 const keyInput = document.getElementById("key");
 keyInput.value = localStorage.getItem("tba_key") || "";
 
-const tba = (path, key) => fetch("https://thebluealliance.com" + path, {
-  headers: { "X-TBA-Auth-Key": key }
-}).then(r => { if (!r.ok) throw new Error(`TBA API Error: ${r.status}`); return r.json(); });
+async function tba(path, key) {
+  const url = ["https://thebluealliance.com", "api", "v3"].join("/") + path;
+  const res = await fetch(url, { headers: { "X-TBA-Auth-Key": key } });
+  if (!res.ok) throw new Error(`TBA API Error ${res.status}: ${await res.text()}`);
+  return res.json();
+}
 
 function calcOPRs(matches, targetTeam) {
   const quals = matches.filter(m => m.comp_level === "qm" && m.alliances.red.score >= 0);
@@ -96,7 +99,7 @@ async function scout() {
 
   if (!key || !num) return status.innerHTML = `<p class="err">Enter both a TBA API Key and Team Number.</p>`;
   localStorage.setItem("tba_key", key);
-  status.textContent = "Loading events and computing OPRs...";
+  status.textContent = "Loading events...";
   summary.innerHTML = ""; eventsDiv.innerHTML = "";
 
   try {
@@ -106,6 +109,7 @@ async function scout() {
 
     const results = [];
     for (const ev of events) {
+      status.textContent = `Calculating OPRs for ${ev.name}...`;
       const matches = await tba(`/event/${ev.key}/matches`, key);
       const oprs = calcOPRs(matches, teamKey);
       if (oprs) results.push({ name: ev.name, ...oprs });
