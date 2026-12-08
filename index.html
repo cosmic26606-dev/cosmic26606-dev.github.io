@@ -19,10 +19,10 @@
 </style>
 </head>
 <body>
-<h2>FRC Team OPR Scout (TBA Powered)</h2>
+<h2>FRC Team OPR Scout</h2>
 <div class="bar">
   <input id="key" type="password" placeholder="TBA Read API Key" style="flex:1">
-  <input id="team" type="number" placeholder="Team # (e.g. 254)" style="width:150px">
+  <input id="team" type="number" placeholder="Team # (e.g. 254)" style="width:160px">
   <select id="year"><option>2026</option><option>2025</option><option>2024</option></select>
   <button onclick="scout()">Scout</button>
 </div>
@@ -31,13 +31,13 @@
 <div id="events"></div>
 
 <script>
-const TBA_KEY = "wTRwWdg1CRnGAnCmc37zbB8dtjisp57I5I00D9CM5puPZYoO9Z33TUw2OAw8GhP4"; // Optional: hardcode your TBA Read API Key here
+const keyInput = document.getElementById("key");
+keyInput.value = localStorage.getItem("tba_key") || "";
 
 const tba = (path, key) => fetch(`https://thebluealliance.com{path}`, {
   headers: { "X-TBA-Auth-Key": key }
-}).then(r => { if (!r.ok) throw new Error(`TBA Error ${r.status}`); return r.json(); });
+}).then(r => { if (!r.ok) throw new Error(`TBA API Error: ${r.status}`); return r.json(); });
 
-// Solves A * x = b via Gaussian elimination on Normal Equations (A^T A x = A^T b)
 function calcOPRs(matches, targetTeam) {
   const quals = matches.filter(m => m.comp_level === "qm" && m.alliances.red.score >= 0);
   if (!quals.length) return null;
@@ -87,7 +87,7 @@ function calcOPRs(matches, targetTeam) {
 }
 
 async function scout() {
-  const key = document.getElementById("key").value.trim() || TBA_KEY;
+  const key = keyInput.value.trim();
   const num = document.getElementById("team").value.trim();
   const year = document.getElementById("year").value;
   const status = document.getElementById("status");
@@ -95,6 +95,7 @@ async function scout() {
   const eventsDiv = document.getElementById("events");
 
   if (!key || !num) return status.innerHTML = `<p class="err">Enter both a TBA API Key and Team Number.</p>`;
+  localStorage.setItem("tba_key", key);
   status.textContent = "Loading events and computing OPRs...";
   summary.innerHTML = ""; eventsDiv.innerHTML = "";
 
