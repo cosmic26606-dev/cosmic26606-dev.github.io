@@ -1,893 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AETHER</title>
-    <style>
-        :root {
-            --primary: #0d47a1;
-            --primary-light: #29b6f6;
-            --primary-dark: #0a2540;
-            --accent: #00e676;
-            --dark: #212121;
-            --light: #f8f9fa;
-            --red-alliance: #d32f2f;
-            --blue-alliance: #1976d2;
-            
-            /* Dynamic Rating Colors */
-            --status-green-bg: #e8f5e9;
-            --status-green-border: #81c784;
-            --status-green-text: #1b5e20;
-            --status-yellow-bg: #fffde7;
-            --status-yellow-border: #fff176;
-            --status-yellow-text: #f57f17;
-            --status-red-bg: #ffebee;
-            --status-red-border: #e57373;
-            --status-red-text: #b71c1c;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            padding-bottom: 40px;
-        }
-
-        header {
-            background-color: var(--primary-dark);
-            color: white;
-            padding: 20px 15px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            position: relative;
-        }
-
-        header h1 {
-            font-size: 1.8rem;
-            letter-spacing: 3px;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        header p {
-            font-size: 0.85rem;
-            opacity: 0.9;
-            margin-top: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--primary-light);
-        }
-
-        .version-tag {
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 0.75rem;
-            font-family: monospace;
-            opacity: 0.6;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-
-        /* Tabs Navigation */
-        .tab-bar {
-            display: flex;
-            background: var(--primary);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            background: transparent;
-            color: rgba(255,255,255,0.6);
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-            text-align: center;
-            border-bottom: 4px solid transparent;
-        }
-
-        .tab-btn.active {
-            color: white;
-            border-bottom-color: var(--accent);
-            background: rgba(255,255,255,0.05);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 15px;
-        }
-
-        .section {
-            background: white;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border-left: 5px solid var(--primary);
-        }
-
-        .section h2 {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            color: var(--primary-dark);
-            text-transform: uppercase;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 5px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-        }
-
-        input[type="text"], input[type="number"], select, textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 1rem;
-            background: #fafafa;
-            transition: border-color 0.2s;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary-light);
-            background: #ffffff;
-        }
-
-        .alliance-container {
-            display: flex;
-            gap: 10px;
-        }
-
-        .alliance-btn {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid #ccc;
-            border-radius: 4px;
-            background: white;
-            font-weight: bold;
-            cursor: pointer;
-            text-align: center;
-            transition: 0.15s ease-in-out;
-        }
-
-        #alliance-red.active { background-color: var(--red-alliance); color: white; border-color: var(--red-alliance); }
-        #alliance-blue.active { background-color: var(--blue-alliance); color: white; border-color: var(--blue-alliance); }
-
-        /* Metric Counters */
-        .counter-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #fdfdfd;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #eaeaea;
-            margin-bottom: 10px;
-        }
-
-        .counter-label { font-weight: 500; font-size: 0.95rem; }
-        .counter-controls { display: flex; align-items: center; gap: 12px; }
-        
-        .btn-counter {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: none;
-            background-color: var(--primary);
-            color: white;
-            font-size: 1.4rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.1s;
-        }
-
-        .btn-counter:active {
-            background-color: var(--primary-dark);
-        }
-
-        .counter-value { font-size: 1.2rem; font-weight: bold; min-width: 28px; text-align: center; }
-
-        /* Segmented Buttons */
-        .radio-tile-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .radio-tile {
-            flex: 1;
-            min-width: 80px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #ccc;
-            border-radius: 6px;
-            padding: 10px;
-            cursor: pointer;
-            font-weight: 500;
-            background: white;
-            text-align: center;
-            font-size: 0.9rem;
-            transition: all 0.15s ease-in-out;
-        }
-        .radio-tile input { position: absolute; opacity: 0; }
-        .radio-tile:has(input:checked) { border-color: var(--primary); background-color: #e3f2fd; color: var(--primary-dark); }
-
-        /* Checkbox list rules */
-        .check-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-        .check-item input {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--primary);
-        }
-
-        /* Quality Metrics Display Panel */
-        .qc-score-panel {
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            padding: 14px;
-            margin-top: 15px;
-            text-align: left;
-            transition: all 0.2s ease-in-out;
-        }
-        .qc-score-num {
-            font-size: 1.1rem;
-            font-weight: 800;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .qc-score-desc {
-            font-size: 0.95rem;
-            font-weight: 500;
-            line-height: 1.4;
-        }
-
-        /* Sliders */
-        .slider-container { display: flex; align-items: center; gap: 15px; }
-        .slider-container input[type="range"] { flex: 1; accent-color: var(--primary); }
-        .slider-val { font-weight: bold; font-size: 1.1rem; width: 20px; text-align: center; }
-
-        /* Buttons */
-        .btn-submit {
-            width: 100%;
-            padding: 15px;
-            background-color: var(--accent);
-            color: var(--dark);
-            border: none;
-            border-radius: 6px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.1s;
-        }
-        .btn-submit:active {
-            transform: scale(0.99);
-        }
-
-        .export-section { margin-top: 30px; background: #e0f2f1; border-left: 5px solid #009688; }
-        .btn-secondary { width: 100%; padding: 10px; background-color: #009688; color: white; border: none; border-radius: 4px; margin-top: 10px; font-weight: bold; cursor: pointer; }
-        .history-count { text-align: center; font-size: 0.9rem; color: #555; margin-bottom: 5px; }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRC OPR Scout</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
+  .bar, .grid { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  input, select, button { padding: .6rem .8rem; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; }
+  button { background: #3b82f6; border: none; font-weight: 600; cursor: pointer; }
+  button:hover { background: #2563eb; }
+  .card { flex: 1; min-width: 180px; background: #1e293b; padding: 1rem; border-radius: 8px; border: 1px solid #334155; }
+  .card small { color: #94a3b8; display: block; font-size: .8rem; text-transform: uppercase; }
+  .card strong { font-size: 1.6rem; color: #38bdf8; display: block; margin: .25rem 0; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th, td { padding: .75rem; text-align: left; border-bottom: 1px solid #334155; }
+  th { background: #020617; color: #94a3b8; font-size: .85rem; }
+  .err { color: #f87171; }
+</style>
 </head>
 <body>
+<h2>FRC Team OPR Scout (TBA Powered)</h2>
+<div class="bar">
+  <input id="key" type="password" placeholder="TBA Read API Key" style="flex:1">
+  <input id="team" type="number" placeholder="Team # (e.g. 254)" style="width:150px">
+  <select id="year"><option>2026</option><option>2025</option><option>2024</option></select>
+  <button onclick="scout()">Scout</button>
+</div>
+<div id="status"></div>
+<div id="summary" class="grid"></div>
+<div id="events"></div>
 
-    <header>
-        <div class="version-tag">v1.2.1-beta</div>
-        <h1>AETHER</h1>
-        <p>The Ultimate FTC Scouting Experience</p>
-    </header>
+<script>
+const TBA_KEY = "wTRwWdg1CRnGAnCmc37zbB8dtjisp57I5I00D9CM5puPZYoO9Z33TUw2OAw8GhP4"; // Optional: hardcode your TBA Read API Key here
 
-    <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('pitTab', this)">Pit Scouting</button>
-        <button class="tab-btn" onclick="switchTab('matchTab', this)">Match Scouting</button>
-    </div>
+const tba = (path, key) => fetch(`https://thebluealliance.com{path}`, {
+  headers: { "X-TBA-Auth-Key": key }
+}).then(r => { if (!r.ok) throw new Error(`TBA Error ${r.status}`); return r.json(); });
 
-    <div id="pitTab" class="tab-content active">
-        <div class="container">
-            <form id="pitForm">
-                <div class="section">
-                    <h2>Basic Info</h2>
-                    <div class="form-group">
-                        <label for="pitScoutName">Scouter Name</label>
-                        <input type="text" id="pitScoutName" required placeholder="Your Name">
-                    </div>
-                    <div class="form-group">
-                        <label for="pitTeamNum">Team #</label>
-                        <input type="number" id="pitTeamNum" required min="1">
-                    </div>
-                </div>
+// Solves A * x = b via Gaussian elimination on Normal Equations (A^T A x = A^T b)
+function calcOPRs(matches, targetTeam) {
+  const quals = matches.filter(m => m.comp_level === "qm" && m.alliances.red.score >= 0);
+  if (!quals.length) return null;
 
-                <div class="section">
-                    <h2>Robot Specifications</h2>
-                    <div style="display: flex; gap: 10px;" class="form-group">
-                        <div style="flex: 1;">
-                            <label for="dimX">Width (Inches)</label>
-                            <input type="number" id="dimX" placeholder="e.g. 17.5" step="0.1">
-                        </div>
-                        <div style="flex: 1;">
-                            <label for="dimY">Length (Inches)</label>
-                            <input type="number" id="dimY" placeholder="e.g. 17.5" step="0.1">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Drivetrain Style</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="drivetrain" value="Mecanum" checked>Mecanum</label>
-                            <label class="radio-tile"><input type="radio" name="drivetrain" value="Tank">Tank</label>
-                            <label class="radio-tile"><input type="radio" name="drivetrain" value="Swerve">Swerve</label>
-                            <label class="radio-tile"><input type="radio" name="drivetrain" value="Other">Other</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Intake Style</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="intakeType" value="Roller" checked>Roller</label>
-                            <label class="radio-tile"><input type="radio" name="intakeType" value="Claw">Claw</label>
-                            <label class="radio-tile"><input type="radio" name="intakeType" value="Other">Other</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Launcher Style</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="launcherType" value="Flywheel" checked>Flywheel</label>
-                            <label class="radio-tile"><input type="radio" name="launcherType" value="Catapult">Catapult</label>
-                            <label class="radio-tile"><input type="radio" name="launcherType" value="Other">Other</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Sorting Mechanism</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="sortingMech" value="None" checked>None</label>
-                            <label class="radio-tile"><input type="radio" name="sortingMech" value="Somewhat">Somewhat</label>
-                            <label class="radio-tile"><input type="radio" name="sortingMech" value="Full">Full</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Parking / Endgame Mechanism</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="parkingMech" value="None" checked>None</label>
-                            <label class="radio-tile"><input type="radio" name="parkingMech" value="Tilt">Tilt</label>
-                            <label class="radio-tile"><input type="radio" name="parkingMech" value="Lift">Lift</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="pitTeamInputNotes">Self-Reported Team Notes (Mechanism Details)</label>
-                        <textarea id="pitTeamInputNotes" rows="2" placeholder="What the team says about their mechanisms..."></textarea>
-                    </div>
-                </div>
+  const teams = [...new Set(quals.flatMap(m => [...m.alliances.red.team_keys, ...m.alliances.blue.team_keys]))];
+  const idx = Object.fromEntries(teams.map((t, i) => [t, i]));
+  if (!(targetTeam in idx)) return null;
 
-                <div class="section">
-                    <h2>Robot Strategy (Stated Capabilities)</h2>
-                    <div class="form-group">
-                        <label>Preferred Starting Spot</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="pitStart" value="Far" checked>Far</label>
-                            <label class="radio-tile"><input type="radio" name="pitStart" value="Close">Close</label>
-                        </div>
-                    </div>
-                    
-                    <div class="counter-container">
-                        <span class="counter-label">Target Artifacts Attempted (Auto)</span>
-                        <div class="counter-controls">
-                            <button type="button" class="btn-counter" onclick="changePitAttempted(-1)">-</button>
-                            <span id="pitAttempted-val" class="counter-value">0</span>
-                            <button type="button" class="btn-counter" onclick="changePitAttempted(1)">+</button>
-                        </div>
-                    </div>
+  const n = teams.length;
+  const ATA = Array.from({ length: n }, () => Array(n).fill(0));
+  const ATb = { total: Array(n).fill(0), auto: Array(n).fill(0), teleop: Array(n).fill(0) };
 
-                    <div class="form-group" style="margin-top: 10px;">
-                        <label>Do they actively prioritize sorting?</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="pitSortingStrategy" value="Yes" checked>Yes</label>
-                            <label class="radio-tile"><input type="radio" name="pitSortingStrategy" value="No">No</label>
-                        </div>
-                    </div>
-                </div>
+  for (const m of quals) {
+    for (const color of ["red", "blue"]) {
+      const alliance = m.alliances[color].team_keys.map(t => idx[t]);
+      const bd = m.score_breakdown?.[color] || {};
+      const total = m.alliances[color].score || 0;
+      const auto = bd.autoPoints || 0;
+      const teleop = bd.teleopPoints ?? (total - auto);
 
-                <div class="section">
-                    <h2>Robot Quality Checklist</h2>
-                    <label class="check-item"><input type="checkbox" id="qc_parts" onchange="calculateQCScore()"> All structural parts fully secure</label>
-                    <label class="check-item"><input type="checkbox" id="qc_wires" onchange="calculateQCScore()"> All wiring managed, zip-tied & secure</label>
-                    <label class="check-item"><input type="checkbox" id="qc_sizing" onchange="calculateQCScore()"> Clearly fits within baseline sizing constraints</label>
-                    <label class="check-item"><input type="checkbox" id="qc_durability" onchange="calculateQCScore()"> Highly durable construction (unlikely to break)</label>
-                    <label class="check-item"><input type="checkbox" id="qc_clearance" onchange="calculateQCScore()"> Good ground clearance / clean component protection</label>
-                    <label class="check-item"><input type="checkbox" id="qc_confidence" onchange="calculateQCScore()"> Team displays high operational confidence & preparedness</label>
-                    
-                    <div class="qc-score-panel" id="qc_panel">
-                        <div class="qc-score-num" id="qc_title_disp">Evaluation Metrics</div>
-                        <div class="qc-score-desc" id="qc_desc_disp">Awaiting parameters to construct evaluation summary.</div>
-                    </div>
+      for (const i of alliance) {
+        ATb.total[i] += total; ATb.auto[i] += auto; ATb.teleop[i] += teleop;
+        for (const j of alliance) ATA[i][j] += 1;
+      }
+    }
+  }
 
-                    <div class="form-group" style="margin-top: 15px;">
-                        <label for="pitNotes">General Build & Team Observations</label>
-                        <textarea id="pitNotes" rows="3" placeholder="Build quality, software confidence, general notes..."></textarea>
-                    </div>
-                </div>
+  const solve = (b) => {
+    const M = ATA.map((r, i) => [...r, b[i]]);
+    for (let i = 0; i < n; i++) {
+      let max = i;
+      for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[max][i])) max = r;
+      [M[i], M[max]] = [M[max], M[i]];
+      for (let r = i + 1; r < n; r++) {
+        const f = M[r][i] / (M[i][i] || 1e-9);
+        for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c];
+      }
+    }
+    const x = Array(n).fill(0);
+    for (let i = n - 1; i >= 0; i--) {
+      x[i] = (M[i][n] - M[i].slice(i + 1, n).reduce((s, v, k) => s + v * x[i + 1 + k], 0)) / (M[i][i] || 1e-9);
+    }
+    return x[idx[targetTeam]];
+  };
 
-                <button type="submit" class="btn-submit">Save Pit Profile</button>
-            </form>
+  return { total: solve(ATb.total), auto: solve(ATb.auto), teleop: solve(ATb.teleop) };
+}
 
-            <div class="section export-section">
-                <h2>Pit Database</h2>
-                <div class="history-count" id="pitCountDisp">0 records cached.</div>
-                <button class="btn-secondary" onclick="exportCSV('pit')">Export Pit Layout to CSV</button>
-                <button class="btn-secondary" style="background-color: #c62828;" onclick="clearData('pit')">Clear Pit Data</button>
-            </div>
-        </div>
-    </div>
+async function scout() {
+  const key = document.getElementById("key").value.trim() || TBA_KEY;
+  const num = document.getElementById("team").value.trim();
+  const year = document.getElementById("year").value;
+  const status = document.getElementById("status");
+  const summary = document.getElementById("summary");
+  const eventsDiv = document.getElementById("events");
 
-    <div id="matchTab" class="tab-content">
-        <div class="container">
-            <form id="matchForm">
-                <div class="section">
-                    <h2>Basic Info</h2>
-                    <div class="form-group">
-                        <label for="scoutName">Scouter Name</label>
-                        <input type="text" id="scoutName" required placeholder="Your Name">
-                    </div>
-                    <div style="display: flex; gap: 10px;">
-                        <div class="form-group" style="flex: 1;">
-                            <label for="matchNum">Match #</label>
-                            <input type="number" id="matchNum" required min="1">
-                        </div>
-                        <div class="form-group" style="flex: 1;">
-                            <label for="teamNum">Team #</label>
-                            <input type="number" id="teamNum" required min="1">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Alliance</label>
-                        <div class="alliance-container">
-                            <div id="alliance-red" class="alliance-btn" onclick="setAlliance('Red')">RED</div>
-                            <div id="alliance-blue" class="alliance-btn" onclick="setAlliance('Blue')">BLUE</div>
-                        </div>
-                        <input type="hidden" id="alliance" required>
-                    </div>
-                </div>
+  if (!key || !num) return status.innerHTML = `<p class="err">Enter both a TBA API Key and Team Number.</p>`;
+  status.textContent = "Loading events and computing OPRs...";
+  summary.innerHTML = ""; eventsDiv.innerHTML = "";
 
-                <div class="section">
-                    <h2>Autonomous</h2>
-                    <div class="form-group">
-                        <label>Preload Artifacts?</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="autoPreload" value="Yes">Yes</label>
-                            <label class="radio-tile"><input type="radio" name="autoPreload" value="No" checked>No</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Field Side</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="autoSide" value="Far" checked>Far</label>
-                            <label class="radio-tile"><input type="radio" name="autoSide" value="Close">Close</label>
-                        </div>
-                    </div>
-                    
-                    <div class="counter-container">
-                        <span class="counter-label">Attempted Artifacts</span>
-                        <div class="counter-controls">
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('autoAttempted', -1)">-</button>
-                            <span id="autoAttempted-val" class="counter-value">0</span>
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('autoAttempted', 1)">+</button>
-                        </div>
-                    </div>
-                    <div class="counter-container">
-                        <span class="counter-label">Made Artifacts</span>
-                        <div class="counter-controls">
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('autoMade', -1)">-</button>
-                            <span id="autoMade-val" class="counter-value">0</span>
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('autoMade', 1)">+</button>
-                        </div>
-                    </div>
-                    <div class="counter-container">
-                        <span class="counter-label">Sorted Artifacts</span>
-                        <div class="counter-controls">
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('autoSorted', -1)">-</button>
-                            <span id="autoSorted-val" class="counter-value">0</span>
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('autoSorted', 1)">+</button>
-                        </div>
-                    </div>
+  try {
+    const teamKey = `frc${num}`;
+    const events = await tba(`/team/${teamKey}/events/${year}/simple`, key);
+    events.sort((a, b) => a.start_date.localeCompare(b.start_date));
 
-                    <div class="form-group" style="margin-top: 10px;">
-                        <label>Leave?</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="autoLeave" value="Yes">Yes</label>
-                            <label class="radio-tile"><input type="radio" name="autoLeave" value="No" checked>No</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Collaboration with Partner (1-5)</label>
-                        <div class="slider-container">
-                            <input type="range" id="autoCollab" min="1" max="5" value="1" oninput="updateSliderDisp('autoCollab')">
-                            <span id="autoCollab-disp" class="slider-val">1</span>
-                        </div>
-                    </div>
-                </div>
+    const results = [];
+    for (const ev of events) {
+      const matches = await tba(`/event/${ev.key}/matches`, key);
+      const oprs = calcOPRs(matches, teamKey);
+      if (oprs) results.push({ name: ev.name, ...oprs });
+    }
 
-                <div class="section">
-                    <h2>TeleOp</h2>
-                    <div class="form-group">
-                        <label>Field Side</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="teleSide" value="Far" checked>Far</label>
-                            <label class="radio-tile"><input type="radio" name="teleSide" value="Close">Close</label>
-                            <label class="radio-tile"><input type="radio" name="teleSide" value="Both">Both</label>
-                        </div>
-                    </div>
+    if (!results.length) return status.textContent = "No completed qualification matches found.";
+    status.textContent = "";
 
-                    <div class="counter-container">
-                        <span class="counter-label">Attempted Artifacts</span>
-                        <div class="counter-controls">
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('teleAttempted', -1)">-</button>
-                            <span id="teleAttempted-val" class="counter-value">0</span>
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('teleAttempted', 1)">+</button>
-                        </div>
-                    </div>
-                    <div class="counter-container">
-                        <span class="counter-label">Made Artifacts</span>
-                        <div class="counter-controls">
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('teleMade', -1)">-</button>
-                            <span id="teleMade-val" class="counter-value">0</span>
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('teleMade', 1)">+</button>
-                        </div>
-                    </div>
-                    <div class="counter-container">
-                        <span class="counter-label">Sorted Artifacts</span>
-                        <div class="counter-controls">
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('teleSorted', -1)">-</button>
-                            <span id="teleSorted-val" class="counter-value">0</span>
-                            <button type="button" class="btn-counter" onclick="changeMatchVal('teleSorted', 1)">+</button>
-                        </div>
-                    </div>
+    const bestOf = (metric) => results.reduce((best, cur) => cur[metric] > best[metric] ? cur : best);
+    const topTotal = bestOf("total"), topAuto = bestOf("auto"), topTeleop = bestOf("teleop");
 
-                    <div class="form-group" style="margin-top: 10px;">
-                        <label>Collaboration with Partner (1-5)</label>
-                        <div class="slider-container">
-                            <input type="range" id="teleCollab" min="1" max="5" value="1" oninput="updateSliderDisp('teleCollab')">
-                            <span id="teleCollab-disp" class="slider-val">1</span>
-                        </div>
-                    </div>
-                </div>
+    summary.innerHTML = [
+      ["Top Total OPR", topTotal.total, topTotal.name],
+      ["Top Auto OPR", topAuto.auto, topAuto.name],
+      ["Top Teleop OPR", topTeleop.teleop, topTeleop.name]
+    ].map(([label, val, ev]) => `<div class="card"><small>${label}</small><strong>${val.toFixed(1)}</strong><span>${ev}</span></div>`).join("");
 
-                <div class="section">
-                    <h2>Endgame</h2>
-                    <div class="form-group">
-                        <label>Park</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="endPark" value="None" checked>None</label>
-                            <label class="radio-tile"><input type="radio" name="endPark" value="Partial">Partial</label>
-                            <label class="radio-tile"><input type="radio" name="endPark" value="Full">Full</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Stable Lift?</label>
-                        <div class="radio-tile-group">
-                            <label class="radio-tile"><input type="radio" name="endLift" value="Yes">Yes</label>
-                            <label class="radio-tile"><input type="radio" name="endLift" value="No" checked>No</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Collaboration with Partner (1-5)</label>
-                        <div class="slider-container">
-                            <input type="range" id="endCollab" min="1" max="5" value="1" oninput="updateSliderDisp('endCollab')">
-                            <span id="endCollab-disp" class="slider-val">1</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h2>Post-Match Notes</h2>
-                    <div class="form-group">
-                        <label>Driver Capability (1-5)</label>
-                        <div class="slider-container">
-                            <input type="range" id="driverSkill" min="1" max="5" value="3" oninput="updateSliderDisp('driverSkill')">
-                            <span id="driverSkill-disp" class="slider-val">3</span>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="matchNotes">Behavior Notes</label>
-                        <textarea id="matchNotes" rows="3" placeholder="Breakdowns, defense strategy, field penalties..."></textarea>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn-submit">Save Match Entry</button>
-            </form>
-
-            <div class="section export-section">
-                <h2>Match Database</h2>
-                <div class="history-count" id="matchCountDisp">0 records cached.</div>
-                <button class="btn-secondary" onclick="exportCSV('match')">Export Matches to CSV</button>
-                <button class="btn-secondary" style="background-color: #c62828;" onclick="clearData('match')">Clear Match Data</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const matchCounts = {
-            autoAttempted: 0, autoMade: 0, autoSorted: 0,
-            teleAttempted: 0, teleMade: 0, teleSorted: 0
-        };
-
-        let pitAutoAttempted = 0;
-
-        function switchTab(tabId, el) {
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            el.classList.add('active');
-            window.scrollTo(0,0);
-        }
-
-        function changePitAttempted(step) {
-            pitAutoAttempted = Math.max(0, pitAutoAttempted + step);
-            document.getElementById('pitAttempted-val').innerText = pitAutoAttempted;
-        }
-
-        function changeMatchVal(key, step) {
-            let prefix = key.startsWith('auto') ? 'auto' : 'tele';
-            let currentAttempted = matchCounts[`${prefix}Attempted`];
-            
-            if (key.endsWith('Made') || key.endsWith('Sorted')) {
-                let newVal = Math.max(0, matchCounts[key] + step);
-                if (newVal <= currentAttempted) {
-                    matchCounts[key] = newVal;
-                } else {
-                    alert(`Invalid tracking: Successful completions cannot exceed total items attempted (${currentAttempted}).`);
-                }
-            } else {
-                let newVal = Math.max(0, matchCounts[key] + step);
-                let maxSuccess = Math.max(matchCounts[`${prefix}Made`], matchCounts[`${prefix}Sorted`]);
-                if (newVal >= maxSuccess) {
-                    matchCounts[key] = newVal;
-                } else {
-                    alert(`Invalid tracking: Attempts cannot fall below current successes (${maxSuccess}).`);
-                }
-            }
-            document.getElementById(`${key}-val`).innerText = matchCounts[key];
-        }
-
-        // Strategic Quality Assessment Engine
-        function calculateQCScore() {
-            const boxes = ['qc_parts', 'qc_wires', 'qc_sizing', 'qc_durability', 'qc_clearance', 'qc_confidence'];
-            let score = 0;
-            boxes.forEach(id => { if(document.getElementById(id).checked) score++; });
-            
-            const panel = document.getElementById('qc_panel');
-            const titleDisp = document.getElementById('qc_title_disp');
-            const descDisp = document.getElementById('qc_desc_disp');
-
-            const hasConfidence = document.getElementById('qc_confidence').checked;
-            let mechScore = 0;
-            ['qc_parts', 'qc_wires', 'qc_sizing', 'qc_durability', 'qc_clearance'].forEach(id => {
-                if(document.getElementById(id).checked) mechScore++;
-            });
-
-            let status = "";
-            let description = "";
-            let theme = "red";
-
-            // Process text synthesis based on precise operational metrics
-            if (score <= 2) {
-                theme = "red";
-                status = "Critical Reliability Risk";
-                if (score === 0) {
-                    description = "Severe configuration alerts. No physical or structural items have been verified. System is highly prone to inspection or runtime failure.";
-                } else if (hasConfidence) {
-                    description = "Drive team expresses strong confidence, but the physical chassis shows immediate durability compromises and unmanaged infrastructure hazards.";
-                } else {
-                    description = "Significant structural or wiring vulnerabilities noted. Immediate physical reinforcement or wiring re-work required prior to competitive play.";
-                }
-            } else if (score <= 4) {
-                theme = "yellow";
-                status = "Moderate Operational Profile";
-                if (mechScore >= 4 && !hasConfidence) {
-                    description = "Physical framework appears mechanically resilient and secure, but the team displays visible operational hesitation or unreadiness.";
-                } else if (score === 4) {
-                    description = "Solid general foundation with minor compromises. Expect standard baseline match cycles, though vulnerabilities might surface under defensive pressure.";
-                } else {
-                    description = "Functional system baseline compiled. Lacks comprehensive protection or wiring management required for intense high-tier interactions.";
-                }
-            } else {
-                theme = "green";
-                status = "Optimal Stability Profile";
-                if (score === 6) {
-                    description = "Excellent engineering execution. Framework, wiring, and sizing parameters are fully optimized alongside a highly prepared drive team.";
-                } else {
-                    description = "Robust mechanical presentation with high stability. Highly reliable configuration recommended for strategic match alliance planning.";
-                }
-            }
-
-            // Render Dynamic Strategic Themes
-            titleDisp.innerText = `${status} (${score}/6)`;
-            descDisp.innerText = description;
-
-            if (theme === "green") {
-                panel.style.backgroundColor = "var(--status-green-bg)";
-                panel.style.borderColor = "var(--status-green-border)";
-                panel.style.color = "var(--status-green-text)";
-            } else if (theme === "yellow") {
-                panel.style.backgroundColor = "var(--status-yellow-bg)";
-                panel.style.borderColor = "var(--status-yellow-border)";
-                panel.style.color = "var(--status-yellow-text)";
-            } else {
-                panel.style.backgroundColor = "var(--status-red-bg)";
-                panel.style.borderColor = "var(--status-red-border)";
-                panel.style.color = "var(--status-red-text)";
-            }
-
-            return { score, description: `${status}: ${description}` };
-        }
-
-        function updateSliderDisp(id) {
-            document.getElementById(`${id}-disp`).innerText = document.getElementById(id).value;
-        }
-
-        function setAlliance(color) {
-            document.getElementById('alliance').value = color;
-            document.getElementById('alliance-red').classList.remove('active');
-            document.getElementById('alliance-blue').classList.remove('active');
-            document.getElementById(`alliance-${color.toLowerCase()}`).classList.add('active');
-        }
-
-        function refreshCounters() {
-            const matches = JSON.parse(localStorage.getItem('aether_matches_v4') || '[]');
-            const pits = JSON.parse(localStorage.getItem('aether_pits_v4') || '[]');
-            document.getElementById('matchCountDisp').innerText = `${matches.length} profile(s) logged.`;
-            document.getElementById('pitCountDisp').innerText = `${pits.length} team profile(s) logged.`;
-        }
-
-        document.getElementById('matchForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            if(!document.getElementById('alliance').value) { return alert('Select an Alliance side color!'); }
-
-            const entry = {
-                scoutName: document.getElementById('scoutName').value,
-                matchNum: document.getElementById('matchNum').value,
-                teamNum: document.getElementById('teamNum').value,
-                alliance: document.getElementById('alliance').value,
-                autoPreload: document.querySelector('input[name="autoPreload"]:checked').value,
-                autoSide: document.querySelector('input[name="autoSide"]:checked').value,
-                autoAttempted: matchCounts.autoAttempted,
-                autoMade: matchCounts.autoMade,
-                autoSorted: matchCounts.autoSorted,
-                autoLeave: document.querySelector('input[name="autoLeave"]:checked').value,
-                autoCollab: document.getElementById('autoCollab').value,
-                teleSide: document.querySelector('input[name="teleSide"]:checked').value,
-                teleAttempted: matchCounts.teleAttempted,
-                teleMade: matchCounts.teleMade,
-                teleSorted: matchCounts.teleSorted,
-                teleCollab: document.getElementById('teleCollab').value,
-                endPark: document.querySelector('input[name="endPark"]:checked').value,
-                endLift: document.querySelector('input[name="endLift"]:checked').value,
-                endCollab: document.getElementById('endCollab').value,
-                driverSkill: document.getElementById('driverSkill').value,
-                notes: document.getElementById('matchNotes').value.replace(/,/g, ';').replace(/\n/g, ' ')
-            };
-
-            const db = JSON.parse(localStorage.getItem('aether_matches_v4') || '[]');
-            db.push(entry);
-            localStorage.setItem('aether_matches_v4', JSON.stringify(db));
-
-            alert('Match profile compiled!');
-            
-            const currentScout = document.getElementById('scoutName').value;
-            document.getElementById('matchForm').reset();
-            document.getElementById('scoutName').value = currentScout;
-            
-            for (let k in matchCounts) { matchCounts[k] = 0; document.getElementById(`${k}-val`).innerText = 0; }
-            ['autoCollab', 'teleCollab', 'endCollab', 'driverSkill'].forEach(id => updateSliderDisp(id));
-            document.getElementById('alliance').value = '';
-            document.getElementById('alliance-red').classList.remove('active');
-            document.getElementById('alliance-blue').classList.remove('active');
-            refreshCounters();
-        });
-
-        document.getElementById('pitForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const qcMetrics = calculateQCScore();
-
-            const entry = {
-                pitScoutName: document.getElementById('pitScoutName').value,
-                pitTeamNum: document.getElementById('pitTeamNum').value,
-                dimensions: `${document.getElementById('dimX').value || '0'}x${document.getElementById('dimY').value || '0'}`,
-                drivetrain: document.querySelector('input[name="drivetrain"]:checked').value,
-                intakeType: document.querySelector('input[name="intakeType"]:checked').value,
-                launcherType: document.querySelector('input[name="launcherType"]:checked').value,
-                sortingMech: document.querySelector('input[name="sortingMech"]:checked').value,
-                parkingMech: document.querySelector('input[name="parkingMech"]:checked').value,
-                pitTeamInputNotes: document.getElementById('pitTeamInputNotes').value.replace(/,/g, ';').replace(/\n/g, ' '),
-                pitStart: document.querySelector('input[name="pitStart"]:checked').value,
-                pitAutoAttempted: pitAutoAttempted,
-                pitSortingStrategy: document.querySelector('input[name="pitSortingStrategy"]:checked').value,
-                qualityScoreNum: qcMetrics.score,
-                qualityDescription: qcMetrics.description,
-                pitNotes: document.getElementById('pitNotes').value.replace(/,/g, ';').replace(/\n/g, ' ')
-            };
-
-            const db = JSON.parse(localStorage.getItem('aether_pits_v4') || '[]');
-            db.push(entry);
-            localStorage.setItem('aether_pits_v4', JSON.stringify(db));
-
-            alert('Pit Profile committed successfully!');
-            const currentScout = document.getElementById('pitScoutName').value;
-            document.getElementById('pitForm').reset();
-            document.getElementById('pitScoutName').value = currentScout;
-            pitAutoAttempted = 0;
-            document.getElementById('pitAttempted-val').innerText = 0;
-            calculateQCScore();
-            refreshCounters();
-        });
-
-        function exportCSV(type) {
-            const storeKey = type === 'match' ? 'aether_matches_v4' : 'aether_pits_v4';
-            const data = JSON.parse(localStorage.getItem(storeKey) || '[]');
-            if(!data.length) return alert('No elements found to construct CSV.');
-
-            const headers = Object.keys(data[0]);
-            let csvRows = [headers.join(',')];
-            for (const r of data) {
-                csvRows.push(headers.map(h => `"${r[h]}"`).join(','));
-            }
-
-            const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.setAttribute("download", `AETHER_${type.toUpperCase()}_EXPORT_${Date.now()}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function clearData(type) {
-            const storeKey = type === 'match' ? 'aether_matches_v4' : 'aether_pits_v4';
-            if(confirm(`Erase the total local baseline ${type} registry?`)) {
-                localStorage.removeItem(storeKey);
-                refreshCounters();
-            }
-        }
-
-        window.onload = function() {
-            refreshCounters();
-            calculateQCScore();
-        };
-    </script>
+    eventsDiv.innerHTML = `<table><thead><tr><th>Competition</th><th>Total OPR</th><th>Auto OPR</th><th>Teleop OPR</th></tr></thead><tbody>` +
+      results.map(r => `<tr><td>${r.name}</td><td>${r.total.toFixed(1)}</td><td>${r.auto.toFixed(1)}</td><td>${r.teleop.toFixed(1)}</td></tr>`).join("") +
+      `</tbody></table>`;
+  } catch (e) {
+    status.innerHTML = `<p class="err">${e.message}</p>`;
+  }
+}
+</script>
 </body>
 </html>
