@@ -34,7 +34,7 @@
 const keyInput = document.getElementById("key");
 keyInput.value = localStorage.getItem("tba_key") || "";
 
-const tba = (path, key) => fetch(`https://thebluealliance.com{path}`, {
+const tba = (path, key) => fetch("https://thebluealliance.com" + path, {
   headers: { "X-TBA-Auth-Key": key }
 }).then(r => { if (!r.ok) throw new Error(`TBA API Error: ${r.status}`); return r.json(); });
 
